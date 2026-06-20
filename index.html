@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Message for Precious Jennifer</title><style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ffd6e7,#fff5f8);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.card{
+    background:white;
+    width:90%;
+    max-width:650px;
+    padding:35px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+h1{
+    color:#ff4f87;
+}
+
+button{
+    border:none;
+    padding:14px 24px;
+    border-radius:12px;
+    cursor:pointer;
+    margin:10px;
+    font-size:16px;
+    transition:.3s;
+}
+
+.primary{
+    background:#ff4f87;
+    color:white;
+}
+
+.secondary{
+    background:#ececec;
+}
+
+table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+}
+
+td{
+    padding:10px;
+    border-bottom:1px solid #eee;
+}
+
+.hidden{
+    display:none;
+}
+</style></head><body><div class="card"><div id="page1">
+<h1>💌 A Message for Precious Jennifer</h1><p>
+Hello, Precious Jennifer.
+</p><p>
+You have been selected to participate in a highly important experiment.
+</p><p>
+The purpose of this experiment is to determine whether conversations are better through a screen or in real life.
+</p><p>
+Your participation would be greatly appreciated.
+</p><button class="primary" onclick="next(2)">Continue ➡️</button>
+
+</div><div id="page2" class="hidden"><h1>🕵️ Mission Briefing</h1><p><strong>Objective:</strong></p><p>• Have a pleasant afternoon</p>
+<p>• Exchange interesting stories</p>
+<p>• Confirm whether real-life conversations are superior</p><br><p><strong>Reward:</strong></p><p>• Good company</p>
+<p>• Good stories</p>
+<p>• Potentially ice cream 🍦</p><p><strong>Risk Level:</strong> Minimal 😌</p><button class="primary" onclick="startLoading()">Accept Mission ✅</button>
+
+</div><div id="page3" class="hidden"><h1>📊 Compatibility Analysis</h1><p id="loadingText">Analyzing candidate... 0%</p></div><div id="page4" class="hidden"><h1>🤔 Final Question</h1><p>
+Would you be interested in joining me for a friendly hangout sometime after church next Sunday (or whenever you're free)?
+</p><button class="primary" onclick="showResult('yes')">
+💖 Yes, I'd like that
+</button><button class="secondary" onclick="showResult('timing')">
+🤝 Let's discuss timing
+</button><button class="secondary" onclick="showResult('unsure')">
+🙈 I'm not sure yet
+</button></div><div id="result" class="hidden"></div></div><script>
+
+function next(page){
+
+for(let i=1;i<=4;i++){
+let el=document.getElementById("page"+i);
+if(el) el.classList.add("hidden");
+}
+
+document.getElementById("page"+page).classList.remove("hidden");
+}
+
+function startLoading(){
+
+next(3);
+
+const text=document.getElementById("loadingText");
+
+const values=[12,37,64,89,100];
+
+let i=0;
+
+const timer=setInterval(()=>{
+
+text.innerHTML="Analyzing candidate... "+values[i]+"%";
+
+i++;
+
+if(i===values.length){
+
+clearInterval(timer);
+
+setTimeout(()=>{
+
+document.getElementById("page3").innerHTML=`
+
+<h1>📊 Results</h1>
+
+<table>
+<tr><td>Storytelling</td><td>98%</td></tr>
+<tr><td>Sense of Humor</td><td>95%</td></tr>
+<tr><td>Pleasant Company</td><td>100%</td></tr>
+<tr><td>Hangout Potential</td><td>99.9%</td></tr>
+</table>
+
+<p style="margin-top:20px;">
+Conclusion:<br><br>
+Precious Jennifer is highly qualified for one (1) friendly outing.
+</p>
+
+<button class="primary" onclick="next(4)">
+Continue
+</button>
+
+`;
+
+},1000);
+
+}
+
+},700);
+
+}
+
+function showResult(type){
+
+document.getElementById("page4").classList.add("hidden");
+
+const result=document.getElementById("result");
+
+result.classList.remove("hidden");
+
+if(type==="yes"){
+
+result.innerHTML=`
+
+<h1>🎉 Excellent Choice</h1>
+
+<p>
+Your application has been approved.
+</p>
+
+<p>
+Further details will be communicated through the usual channels.
+</p>
+
+<p>
+Looking forward to hearing your stories 😌
+</p>
+
+`;
+
+}
+
+if(type==="timing"){
+
+result.innerHTML=`
+
+<h1>😄 Fair Enough</h1>
+
+<p>
+Scheduling is important.
+</p>
+
+<p>
+We shall negotiate a suitable date like civilized people.
+</p>
+
+`;
+
+}
+
+if(type==="unsure"){
+
+result.innerHTML=`
+
+<h1>🙂 No Rush</h1>
+
+<p>
+That's perfectly okay.
+</p>
+
+<p>
+The invitation remains valid.
+</p>
+
+<p>
+Take your time.
+</p>
+
+`;
+
+}
+
+}
+</script></body>
+  </html>
